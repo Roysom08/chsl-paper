@@ -1,0 +1,8 @@
+# Build artifacts
+build/
+release/*.apk.idsig
+# Signing keystore (keep private)
+keystore/
+# OS
+.DS_Store
+Thumbs.db
