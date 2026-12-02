@@ -48,6 +48,16 @@ public final class T {
         return g;
     }
 
+    /** Rounded surface with a pressed state layer, for tappable cards such as answer options. */
+    public static Drawable surface(int fill, int strokeColor, float radiusDp, float strokeDp, int rippleColor) {
+        GradientDrawable content = box(fill, strokeColor, radiusDp, strokeDp);
+        GradientDrawable mask = new GradientDrawable();
+        mask.setShape(GradientDrawable.RECTANGLE);
+        mask.setCornerRadius(dp(radiusDp));
+        mask.setColor(0xFFFFFFFF);
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
+    }
+
     public static GradientDrawable topRounded(int fill, float radiusDp) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(fill);

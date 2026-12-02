@@ -171,6 +171,35 @@ public final class Views {
         return iv;
     }
 
+    /** Boxed navigation row for the home screen: title, optional subtitle, trailing value, chevron. */
+    public static LinearLayout cardRow(Context c, String title, String sub, String trailing, View.OnClickListener l) {
+        LinearLayout row = horizontal(c);
+        row.setPadding(T.dp(16), T.dp(15), T.dp(14), T.dp(15));
+        row.setMinimumHeight(T.dp(62));
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setBackground(T.surface(T.CARD, T.RULE, 10, 1, 0x14000000));
+        row.setElevation(T.dp(2));
+        if (l != null) row.setOnClickListener(l);
+
+        LinearLayout textCol = vertical(c);
+        textCol.addView(tv(c, title, 15.5f, T.INK, T.sansMed()));
+        if (!TextUtils.isEmpty(sub)) {
+            TextView s = tv(c, sub, 12.5f, T.INK_FAINT, T.sans());
+            s.setPadding(0, T.dp(4), 0, 0);
+            textCol.addView(s);
+        }
+        row.addView(textCol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        if (!TextUtils.isEmpty(trailing)) {
+            TextView tr = tv(c, trailing, 12.5f, T.INK_SOFT, T.mono());
+            tr.setPadding(0, 0, T.dp(8), 0);
+            row.addView(tr);
+        }
+        row.addView(icon(c, R.drawable.ic_chevron, T.INK_FAINT, 15));
+        return row;
+    }
+
     /** Standard list row: title, optional subtitle, trailing value, chevron. */
     public static LinearLayout row(Context c, String title, String sub, String trailing, View.OnClickListener l) {
         LinearLayout row = horizontal(c);

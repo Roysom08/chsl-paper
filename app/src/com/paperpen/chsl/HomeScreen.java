@@ -52,36 +52,35 @@ public class HomeScreen extends Screen {
         page.addView(Views.space(act, 26));
 
         page.addView(Views.caps(act, "Practice by section"));
-        page.addView(Views.space(act, 2));
+        page.addView(Views.space(act, 12));
         for (final String section : Bank.SECTIONS) {
-            LinearLayout row = Views.row(act, section, null,
+            page.addView(Views.cardRow(act, section, null,
                     String.valueOf(bank.count(section)), new View.OnClickListener() {
                         @Override public void onClick(View v) { router.push(new TopicsScreen(act, section)); }
-                    });
-            page.addView(row);
-            rule(page);
+                    }));
+            page.addView(Views.space(act, 10));
         }
 
-        page.addView(Views.space(act, 26));
+        page.addView(Views.space(act, 18));
         page.addView(Views.caps(act, "More"));
-        page.addView(Views.space(act, 2));
+        page.addView(Views.space(act, 12));
 
-        page.addView(Views.row(act, "Previous year papers", "Full length, 100 questions",
+        page.addView(Views.cardRow(act, "Papers and practice sets", "Full length, 100 questions each",
                 String.valueOf(bank.papers.size()), new View.OnClickListener() {
                     @Override public void onClick(View v) { router.push(new PapersScreen(act)); }
                 }));
-        rule(page);
-        page.addView(Views.row(act, "Syllabus and pattern", "Official Tier-I outline", null,
+        page.addView(Views.space(act, 10));
+        page.addView(Views.cardRow(act, "Syllabus and pattern", "Official Tier-I outline", null,
                 new View.OnClickListener() {
                     @Override public void onClick(View v) { router.push(new SyllabusScreen(act)); }
                 }));
-        rule(page);
-        page.addView(Views.row(act, "Saved questions", "Marked for later revision",
+        page.addView(Views.space(act, 10));
+        page.addView(Views.cardRow(act, "Saved questions", "Marked for later revision",
                 String.valueOf(store.bookmarkCount()), new View.OnClickListener() {
                     @Override public void onClick(View v) { router.push(new BookmarksScreen(act)); }
                 }));
-        rule(page);
-        page.addView(Views.row(act, "Performance", "Scores and section averages", null,
+        page.addView(Views.space(act, 10));
+        page.addView(Views.cardRow(act, "Performance", "Scores and section averages", null,
                 new View.OnClickListener() {
                     @Override public void onClick(View v) { router.push(new StatsScreen(act)); }
                 }));

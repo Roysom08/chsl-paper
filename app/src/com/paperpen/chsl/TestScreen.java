@@ -277,13 +277,16 @@ public class TestScreen extends Screen {
         final OptionRow o = new OptionRow();
         o.i = i;
         LinearLayout row = Views.horizontal(act);
-        row.setPadding(T.dp(13), T.dp(13), T.dp(14), T.dp(13));
-        row.setMinimumHeight(T.dp(58));
+        row.setPadding(T.dp(12), T.dp(13), T.dp(16), T.dp(13));
+        row.setMinimumHeight(T.dp(60));
         row.setClickable(true);
+        row.setFocusable(true);
+        row.setBackground(T.surface(T.CARD, T.RULE, 8, 1, 0x1A000000));
+        row.setElevation(T.dp(2));
 
         TextView letter = Views.tv(act, String.valueOf((char) ('A' + i)), 12.5f, T.INK_SOFT, T.sansMed());
         letter.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(T.dp(26), T.dp(26));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(T.dp(30), T.dp(30));
         llp.rightMargin = T.dp(13);
         row.addView(letter, llp);
 
@@ -333,18 +336,19 @@ public class TestScreen extends Screen {
                     bg = T.WRONG_WASH; border = T.WRONG; borderW = 1.3f;
                     letterBg = T.WRONG; letterBorder = T.WRONG; letterColor = T.PAPER; textColor = T.INK;
                 } else {
-                    bg = Color.TRANSPARENT; border = T.RULE_SOFT; borderW = 1f;
+                    bg = T.CARD; border = T.RULE_SOFT; borderW = 1f;
                     letterBg = Color.TRANSPARENT; letterBorder = T.RULE; letterColor = T.INK_FAINT; textColor = T.INK_SOFT;
                 }
             } else if (ans[index] == o.i) {
-                bg = T.WASH; border = T.INK; borderW = 1.3f;
+                bg = T.WASH; border = T.INK; borderW = 1.5f;
                 letterBg = T.INK; letterBorder = T.INK; letterColor = T.PAPER; textColor = T.INK;
             } else {
-                bg = Color.TRANSPARENT; border = T.RULE; borderW = 1f;
+                bg = T.CARD; border = T.RULE; borderW = 1f;
                 letterBg = Color.TRANSPARENT; letterBorder = T.RULE; letterColor = T.INK_SOFT; textColor = T.INK;
             }
-            o.row.setBackground(T.box(bg, border, 3, borderW));
-            o.letter.setBackground(T.box(letterBg, letterBorder, 2, 1));
+            o.row.setBackground(T.surface(bg, border, 8, borderW, 0x1A000000));
+            o.row.setElevation(T.dp(ans[index] == o.i ? 3 : 2));
+            o.letter.setBackground(T.box(letterBg, letterBorder, 15, 1));
             o.letter.setTextColor(letterColor);
             o.text.setTextColor(textColor);
         }

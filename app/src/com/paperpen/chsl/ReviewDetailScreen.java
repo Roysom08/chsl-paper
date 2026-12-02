@@ -83,8 +83,8 @@ public class ReviewDetailScreen extends Screen {
         boolean chosenWrong = i == given && given != q.answer;
 
         LinearLayout row = Views.horizontal(act);
-        row.setPadding(T.dp(13), T.dp(13), T.dp(14), T.dp(13));
-        int bg = Color.TRANSPARENT, border = T.RULE_SOFT, letterBg = Color.TRANSPARENT,
+        row.setPadding(T.dp(12), T.dp(13), T.dp(16), T.dp(13));
+        int bg = T.CARD, border = T.RULE, letterBg = Color.TRANSPARENT,
                 letterBorder = T.RULE, letterColor = T.INK_SOFT;
         float borderW = 1f;
         if (correct) {
@@ -94,12 +94,13 @@ public class ReviewDetailScreen extends Screen {
             bg = T.WRONG_WASH; border = T.WRONG; letterBg = T.WRONG; letterBorder = T.WRONG;
             letterColor = T.PAPER; borderW = 1.3f;
         }
-        row.setBackground(T.box(bg, border, 3, borderW));
+        row.setBackground(T.box(bg, border, 8, borderW));
+        row.setElevation(T.dp(2));
 
         TextView letter = Views.tv(act, q.letter(i), 12.5f, letterColor, T.sansMed());
         letter.setGravity(Gravity.CENTER);
-        letter.setBackground(T.box(letterBg, letterBorder, 2, 1));
-        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(T.dp(26), T.dp(26));
+        letter.setBackground(T.box(letterBg, letterBorder, 15, 1));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(T.dp(30), T.dp(30));
         llp.rightMargin = T.dp(13);
         row.addView(letter, llp);
 

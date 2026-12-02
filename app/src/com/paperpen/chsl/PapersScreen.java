@@ -17,13 +17,14 @@ public class PapersScreen extends Screen {
     protected void build() {
         LinearLayout main = Views.vertical(act);
         root.addView(main, fill());
-        main.addView(header("Previous year papers"));
+        main.addView(header("Papers and practice sets"));
 
         LinearLayout page = page(22, 30);
-        page.addView(Views.display(act, "Previous papers", 27));
+        page.addView(Views.display(act, "All papers", 27));
         page.addView(Views.space(act, 9));
         page.addView(Views.bodySoft(act,
-                "Each paper follows the Tier-I pattern: 100 questions, 200 marks, 60 minutes, "
+                "Previous year papers, the 2026 expected sets and syllabus practice sets. "
+                        + "Each follows the Tier-I pattern: 100 questions, 200 marks, 60 minutes, "
                         + "with 0.50 negative marking."));
         page.addView(Views.space(act, 22));
 
@@ -45,7 +46,8 @@ public class PapersScreen extends Screen {
 
         page.addView(Views.space(act, 24));
         page.addView(Views.bodySoft(act,
-                "Papers are rebuilt in the pattern and difficulty of SSC CHSL previous year exams."));
+                "Previous year sets follow the original papers; practice sets are built from the "
+                        + "official syllabus and the patterns that repeat in CHSL Tier-I."));
 
         main.addView(scroll(page), new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
